@@ -1,0 +1,360 @@
+{
+ "name": "local-language-path",
+ "title": "Local-Language Path: Months, Cost and Start Year of a Bachelor in the Local Language",
+ "version": "2026.12",
+ "description": "Local-Language Path: Months, Cost and Start Year of a Bachelor in the Local Language – The Long Bet, original research by M. Atamanova. Snapshot 2026-10-21.",
+ "homepage": "https://mariascales.com/research/long-bet/data/local-language-path/",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/",
+   "title": "Creative Commons Attribution 4.0 International"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Original research: The Long Bet (mariascales.com)",
+   "path": "https://mariascales.com/research/long-bet/"
+  }
+ ],
+ "resources": [
+  {
+   "name": "data",
+   "path": "data.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "country_code",
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 country code.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "country",
+      "type": "string",
+      "description": "Country name in English.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "university_id",
+      "type": "string",
+      "description": "University slug."
+     },
+     {
+      "name": "university",
+      "type": "string",
+      "description": "University."
+     },
+     {
+      "name": "programme",
+      "type": "string",
+      "description": "Programme."
+     },
+     {
+      "name": "programme_url",
+      "type": "string",
+      "description": "Programme page."
+     },
+     {
+      "name": "arwu_band",
+      "type": "string",
+      "description": "ARWU 2025 band.",
+      "constraints": {
+       "enum": [
+        "1-100",
+        "101-200",
+        "201-300",
+        "outside"
+       ]
+      }
+     },
+     {
+      "name": "arwu_2026_band",
+      "type": "string",
+      "description": "ARWU 2026 band, added 1 December 2026.",
+      "constraints": {
+       "enum": [
+        "1-100",
+        "101-200",
+        "201-300",
+        "outside"
+       ]
+      }
+     },
+     {
+      "name": "language",
+      "type": "string",
+      "description": "Language of instruction (English name)."
+     },
+     {
+      "name": "level_at_application",
+      "type": "string",
+      "description": "Language level needed at application."
+     },
+     {
+      "name": "certificate_at_application",
+      "type": "string",
+      "description": "Certificate accepted at application."
+     },
+     {
+      "name": "level_at_enrolment",
+      "type": "string",
+      "description": "Language level needed at enrolment."
+     },
+     {
+      "name": "certificate_at_enrolment",
+      "type": "string",
+      "description": "Certificate accepted at enrolment."
+     },
+     {
+      "name": "certificates",
+      "type": "string",
+      "description": "Exam names."
+     },
+     {
+      "name": "language_path_target_level",
+      "type": "string",
+      "description": "Target CEFR level of the path."
+     },
+     {
+      "name": "hours_needed",
+      "type": "number",
+      "description": "Study hours from zero to the target level. Unit: hours."
+     },
+     {
+      "name": "months_from_zero",
+      "type": "integer",
+      "description": "Months from zero at 35 hours per month (in parallel with school). Unit: months."
+     },
+     {
+      "name": "months_from_zero_intensive",
+      "type": "integer",
+      "description": "Months at 80 hours per month (full-time). Unit: months."
+     },
+     {
+      "name": "norm_hours_per_month",
+      "type": "integer",
+      "description": "Study intensity used by the norm. Unit: hours per month."
+     },
+     {
+      "name": "difficulty_factor",
+      "type": "number",
+      "description": "Language difficulty factor = FSI hours / 750 (Slavic override 0.8 for Czech, Serbian, Montenegrin)."
+     },
+     {
+      "name": "course_cost_usd",
+      "type": "number",
+      "description": "Cost of the language course. Unit: USD."
+     },
+     {
+      "name": "exam_cost_usd",
+      "type": "number",
+      "description": "Cost of the exam. Unit: USD."
+     },
+     {
+      "name": "total_language_cost_usd",
+      "type": "number",
+      "description": "Course + exam. Unit: USD."
+     },
+     {
+      "name": "prep_year_required",
+      "type": "boolean",
+      "description": "Preparatory year required (null when conditional)."
+     },
+     {
+      "name": "prep_year_required_detail",
+      "type": "string",
+      "description": "Preparatory year: yes / no / conditional.",
+      "constraints": {
+       "enum": [
+        "yes",
+        "no",
+        "conditional"
+       ]
+      }
+     },
+     {
+      "name": "prep_year_cost_usd",
+      "type": "number",
+      "description": "Cost of the preparatory year. Unit: USD."
+     },
+     {
+      "name": "prep_year_note",
+      "type": "string",
+      "description": "Preparatory year note."
+     },
+     {
+      "name": "tuition_usd_year",
+      "type": "number",
+      "description": "Tuition per year for the path. Unit: USD per year."
+     },
+     {
+      "name": "year1_total_usd",
+      "type": "number",
+      "description": "Tuition + language cost + preparatory year, year 1. Unit: USD."
+     },
+     {
+      "name": "per_year_3y_usd",
+      "type": "number",
+      "description": "Tuition + (language + prep) / 3. Unit: USD per year."
+     },
+     {
+      "name": "english_path_tuition_usd",
+      "type": "number",
+      "description": "Cheapest English-taught tuition in the same country, for comparison. Unit: USD per year."
+     },
+     {
+      "name": "local_saving_usd_year",
+      "type": "number",
+      "description": "English minus local price per year (negative = local is dearer). Unit: USD per year."
+     },
+     {
+      "name": "verdict_vs_english",
+      "type": "string",
+      "description": "Local path vs English path.",
+      "constraints": {
+       "enum": [
+        "cheaper",
+        "not_cheaper",
+        "same",
+        "no_path"
+       ]
+      }
+     },
+     {
+      "name": "alevel_recognition_status",
+      "type": "string",
+      "description": "A-level recognition.",
+      "constraints": {
+       "enum": [
+        "direct",
+        "conditional",
+        "no"
+       ]
+      }
+     },
+     {
+      "name": "alevel_recognition_condition",
+      "type": "string",
+      "description": "Condition of recognition."
+     },
+     {
+      "name": "online_school_risk_status",
+      "type": "string",
+      "description": "Risk that an online school diploma is not accepted.",
+      "constraints": {
+       "enum": [
+        "yes",
+        "no",
+        "unclear"
+       ]
+      }
+     },
+     {
+      "name": "deadline_window",
+      "type": "string",
+      "description": "Application window (2026/27 cycle as reference)."
+     },
+     {
+      "name": "earliest_start_year",
+      "type": "integer",
+      "description": "Earliest realistic start for a student finishing school in summer 2028."
+     },
+     {
+      "name": "start_basis",
+      "type": "string",
+      "description": "Why that start year."
+     },
+     {
+      "name": "source_urls",
+      "type": "string",
+      "description": "Source URLs separated by \"; \"."
+     },
+     {
+      "name": "source_type",
+      "type": "string",
+      "description": "Closeness of the best source to the primary text.",
+      "constraints": {
+       "enum": [
+        "law",
+        "official",
+        "secondary"
+       ]
+      }
+     },
+     {
+      "name": "collected_at",
+      "type": "string",
+      "description": "Date checked, ISO 8601.",
+      "constraints": {
+       "required": true
+      }
+     },
+     {
+      "name": "confidence",
+      "type": "string",
+      "description": "How solid the row is.",
+      "constraints": {
+       "enum": [
+        "verified",
+        "partial",
+        "estimate"
+       ],
+       "required": true
+      }
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Caveats (English, up to 300 characters)."
+     }
+    ],
+    "primaryKey": [
+     "country_code"
+    ]
+   }
+  },
+  {
+   "name": "sources",
+   "path": "sources.csv",
+   "format": "csv",
+   "mediatype": "text/csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "source_id",
+      "type": "string"
+     },
+     {
+      "name": "url",
+      "type": "string"
+     },
+     {
+      "name": "title",
+      "type": "string"
+     },
+     {
+      "name": "source_type",
+      "type": "string"
+     },
+     {
+      "name": "accessed_at",
+      "type": "string"
+     },
+     {
+      "name": "used_for",
+      "type": "string"
+     }
+    ]
+   }
+  }
+ ]
+}
