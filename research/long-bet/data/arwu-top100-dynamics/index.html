@@ -199,6 +199,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     @media (max-width: 480px) { .site-nav .nav-link { margin-right: 6px; font-size: 0.75rem; }
     .site-nav .nav-link:last-child { margin-right: 0; } }
     @media (max-width: 600px) { .page-title { font-size: 1.375rem; } header { padding: 28px 0 24px; } .data-pill { min-width: 80px; } }
+    .article-content .download p.also { font-size: 0.8125rem; color: #6b7280; margin-top: 8px; }
+    .article-content .download p.also a { font-weight: 500; }
   </style>
   <script type="application/ld+json">
 {
@@ -239,7 +241,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   "name": "ARWU Top 100 Dynamics, 2003–2026",
   "description": "Our own counts from the ARWU top 100 of every edition 2003 to 2026: one row per university (162 rows), one row per country or region and edition (552 rows), one row per exit (98 rows). The ranking lists themselves are published by ShanghaiRanking. Compiled for the research series The Long Bet.",
   "url": "https://mariascales.com/research/long-bet/data/arwu-top100-dynamics/",
-  "sameAs": "https://mariascales.com/research/long-bet/data/arwu-top100-dynamics/",
+  "sameAs": [
+    "https://www.kaggle.com/datasets/mariaatamanova/arwu-top-100-dynamics-2003-to-2026",
+    "https://huggingface.co/datasets/MariaScales/arwu-top100-dynamics-2026"
+  ],
   "creator": {
     "@type": "Person",
     "name": "Maria Atamanova",
@@ -480,6 +485,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <p><a href="/research/long-bet/raw/arwu_top100_dynamics_universities_2026-10.csv">arwu_top100_dynamics_universities_2026-10.csv</a>. 162 rows, one per university, 16 columns.</p>
     <p><a href="/research/long-bet/raw/arwu_top100_dynamics_country_year_2026-10.csv">arwu_top100_dynamics_country_year_2026-10.csv</a>. 552 rows, 23 countries and regions × 24 editions, 10 columns.</p>
     <p><a href="/research/long-bet/raw/arwu_top100_dynamics_exits_2026-10.csv">arwu_top100_dynamics_exits_2026-10.csv</a>. 98 rows, one per exit, 4 columns.</p>
+    <p class="also">Also on <a href="https://www.kaggle.com/datasets/mariaatamanova/arwu-top-100-dynamics-2003-to-2026" target="_blank" rel="noopener">Kaggle</a> · <a href="https://huggingface.co/datasets/MariaScales/arwu-top100-dynamics-2026" target="_blank" rel="noopener">Hugging Face</a></p>
   </div>
 
   <h2>Entries and exits, edition by edition</h2>
