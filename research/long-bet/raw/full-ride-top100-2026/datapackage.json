@@ -1,0 +1,320 @@
+{
+ "name": "full-ride-top100",
+ "title": "Full-Ride Top 100: Can an International Student Study Free at the ARWU 2026 Top 100?",
+ "version": "2026.12",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "homepage": "https://mariascales.com/research/long-bet/data/full-ride-top100/",
+ "resources": [
+  {
+   "name": "data",
+   "path": "data.csv",
+   "format": "csv",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "university_id",
+      "type": "string",
+      "description": "University slug (joins to arwu_top100_dynamics)."
+     },
+     {
+      "name": "university",
+      "type": "string",
+      "description": "University name as published by ARWU."
+     },
+     {
+      "name": "country_code",
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2."
+     },
+     {
+      "name": "arwu_2025_rank",
+      "type": "string",
+      "description": "ARWU 2025 world rank."
+     },
+     {
+      "name": "arwu_2026_rank",
+      "type": "number",
+      "description": "Rank in ARWU 2026 (the base of this dataset)."
+     },
+     {
+      "name": "full_ride",
+      "type": "string",
+      "description": "Category 1, tuition + housing + living covered for an international bachelor student: yes (open, confirmed on an official page) | limited (narrow group, nomination, ≤10 awards, or full cost possible but not promised) | no (aid exists, never all three) | not_found (official aid pages read, nothing found; see searched)."
+     },
+     {
+      "name": "full_ride_route",
+      "type": "string",
+      "description": "need_blind | need_aware | merit | government | other."
+     },
+     {
+      "name": "full_ride_name",
+      "type": "string",
+      "description": "Name of the best scheme."
+     },
+     {
+      "name": "full_ride_provider",
+      "type": "string",
+      "description": "Who pays."
+     },
+     {
+      "name": "covers_tuition",
+      "type": "string",
+      "description": "true / false / empty when not stated."
+     },
+     {
+      "name": "covers_housing",
+      "type": "string",
+      "description": "true / false / empty."
+     },
+     {
+      "name": "covers_living",
+      "type": "string",
+      "description": "true / false / empty."
+     },
+     {
+      "name": "covers_travel",
+      "type": "string",
+      "description": "true / false / empty."
+     },
+     {
+      "name": "covers_insurance",
+      "type": "string",
+      "description": "true / false / empty."
+     },
+     {
+      "name": "living_stipend_amount",
+      "type": "number",
+      "description": "Living stipend when stated."
+     },
+     {
+      "name": "living_stipend_currency",
+      "type": "string",
+      "description": "ISO 4217."
+     },
+     {
+      "name": "living_stipend_period",
+      "type": "string",
+      "description": "month / year."
+     },
+     {
+      "name": "awards_per_year",
+      "type": "string",
+      "description": "Number of awards or \"not published\"."
+     },
+     {
+      "name": "tuition_free",
+      "type": "string",
+      "description": "Category 2, tuition only: yes (no tuition for any nationality, including programmes taught in the local language) | eu_only | residents_only | no."
+     },
+     {
+      "name": "tuition_free_rule",
+      "type": "string",
+      "description": "The fee rule and language."
+     },
+     {
+      "name": "eligible_eu",
+      "type": "string",
+      "description": "Open to EU passport holders: yes / no / unclear / n/a."
+     },
+     {
+      "name": "eligible_rs",
+      "type": "string",
+      "description": "Open to Serbian passport holders."
+     },
+     {
+      "name": "eligible_tr",
+      "type": "string",
+      "description": "Open to Turkish passport holders."
+     },
+     {
+      "name": "application",
+      "type": "string",
+      "description": "automatic / separate / nomination."
+     },
+     {
+      "name": "need_assessment",
+      "type": "string",
+      "description": "css_profile / isfaa / own_form / none."
+     },
+     {
+      "name": "parents_apart_rule",
+      "type": "string",
+      "description": "If parents live apart (divorced, separated or never married): custodial_only | ncp_required (second parent files own form) | ncp_required_waiver_possible | not_stated | n/a (aid does not depend on family income)."
+     },
+     {
+      "name": "parents_apart_note",
+      "type": "string",
+      "description": "Quote or summary."
+     },
+     {
+      "name": "coa_local",
+      "type": "number",
+      "description": "Yearly cost of attendance for an international first-year on campus: tuition + fees + housing + food."
+     },
+     {
+      "name": "coa_currency",
+      "type": "string",
+      "description": "ISO 4217."
+     },
+     {
+      "name": "coa_usd",
+      "type": "number",
+      "description": "coa_local in USD at money_fx_rate."
+     },
+     {
+      "name": "coa_year",
+      "type": "string",
+      "description": "Academic year of the figures."
+     },
+     {
+      "name": "coa_includes_food",
+      "type": "string",
+      "description": "false when the university publishes no food estimate."
+     },
+     {
+      "name": "coa_components",
+      "type": "string",
+      "description": "Breakdown."
+     },
+     {
+      "name": "coa_note",
+      "type": "string",
+      "description": "How the figure was built."
+     },
+     {
+      "name": "coa_source_url",
+      "type": "string",
+      "description": "Page with the cost figures."
+     },
+     {
+      "name": "zero_parent_income_usd",
+      "type": "number",
+      "description": "Family income below which parents pay nothing (need-based aid only)."
+     },
+     {
+      "name": "zero_parent_income_note",
+      "type": "string",
+      "description": "Wording, asset conditions, whether it names international students."
+     },
+     {
+      "name": "residual_min_local",
+      "type": "number",
+      "description": "What the family still pays per year with the award at its top level, excluding travel and visa (minimum)."
+     },
+     {
+      "name": "residual_max_local",
+      "type": "number",
+      "description": "Maximum (empty when it grows with income)."
+     },
+     {
+      "name": "residual_currency",
+      "type": "string",
+      "description": "ISO 4217."
+     },
+     {
+      "name": "residual_min_usd",
+      "type": "number",
+      "description": "In USD."
+     },
+     {
+      "name": "residual_max_usd",
+      "type": "number",
+      "description": "In USD."
+     },
+     {
+      "name": "residual_note",
+      "type": "string",
+      "description": "Arithmetic."
+     },
+     {
+      "name": "money_fx_rate",
+      "type": "string",
+      "description": "USD per unit of local currency, ECB reference rate cross via EUR/USD."
+     },
+     {
+      "name": "money_fx_date",
+      "type": "string",
+      "description": "Date of the rate."
+     },
+     {
+      "name": "money_confidence",
+      "type": "string",
+      "description": "verified / partial / estimate for the money columns."
+     },
+     {
+      "name": "family_pays_note",
+      "type": "string",
+      "description": "What the family pays, in words."
+     },
+     {
+      "name": "requirements",
+      "type": "string",
+      "description": "What the scheme asks for."
+     },
+     {
+      "name": "deadline",
+      "type": "string",
+      "description": "Aid or scholarship deadline (2026/27 cycle as reference)."
+     },
+     {
+      "name": "cycle",
+      "type": "string",
+      "description": "Cycle of the deadline."
+     },
+     {
+      "name": "renewal_conditions",
+      "type": "string",
+      "description": "How to keep it."
+     },
+     {
+      "name": "obligations",
+      "type": "string",
+      "description": "Bond, return home, work."
+     },
+     {
+      "name": "searched",
+      "type": "string",
+      "description": "For not_found: pages read."
+     },
+     {
+      "name": "source_url",
+      "type": "string",
+      "description": "Page that best supports full_ride."
+     },
+     {
+      "name": "checked_at",
+      "type": "string",
+      "description": "Date the page was read."
+     },
+     {
+      "name": "confidence",
+      "type": "string",
+      "description": "verified (official page read on checked_at) / partial / estimate."
+     },
+     {
+      "name": "note",
+      "type": "string",
+      "description": "Notes."
+     },
+     {
+      "name": "evidence_quote",
+      "type": "string",
+      "description": "Short quote from source_url."
+     }
+    ],
+    "primaryKey": "university_id"
+   }
+  },
+  {
+   "name": "sources",
+   "path": "sources.csv",
+   "format": "csv"
+  }
+ ]
+}
