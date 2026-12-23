@@ -474,7 +474,7 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
     <div class="callout-label">Short answer</div>
     <p>If you buy mostly Meta and Google, SKAN isn't what you optimize on – they, and since 2025 TikTok, run on their own data. It's insurance you set up before you need it: ad networks without their own measurement officially have nothing else, clean SKAN data takes weeks to build up, and it's an independent cross-check on what the platforms report.</p>
   </div>
-  <details class="card howcard">
+  <details class="card howcard" id="why-skan">
   <summary>If Meta optimizes on AEM, Google on its own model, and part of the money comes through the web, why bother? Three reasons, and one honest limit.</summary>
   <ol class="steps note">
     <li><b>Ad networks without their own measurement run on it.</b> AppLovin, Unity, Moloco and similar networks work through MMP links. For users who said no to tracking, SKAN is officially the only signal they have. You may not buy them today – but the day you scale iOS beyond Meta and Google, they're often next.</li>
@@ -487,7 +487,7 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
 
   <h2>Why set it once</h2>
   <p class="oneline">Changing the schema no longer pauses Meta ad sets, as it did in 2021–23. It still costs about six weeks of mixed data and a break in the series, so you design it once.</p>
-  <details class="card howcard">
+  <details class="card howcard" id="why-set-once">
   <summary>Old reason vs today</summary>
   <p class="note">The old advice was "if you change the schema, everything stops for a few days". The conclusion still holds; the reason changed.</p>
   <div class="tablewrap">
@@ -730,7 +730,7 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
 
   <h2>Reference</h2>
   <div class="ref">
-    <details class="card howcard">
+    <details class="card howcard" id="what-skan-sees">
       <summary>What SKAN sees, and what it doesn't</summary>
       <p><b>It counts installs from ads whether users consented to tracking or not.</b> Apple: apps "can call these APIs regardless of their tracking authorization status."</p>
       <p><b>It does not see:</b></p>
@@ -742,7 +742,7 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
       <p>So "SKAN covers every install" is wrong. The accurate version: SKAN sees everyone who came from an ad, consented or not. It doesn't see organic installs or networks without SKAN.</p>
     </details>
 
-    <details class="card howcard">
+    <details class="card howcard" id="postbacks">
       <summary>Postbacks, windows, delays, fine and coarse values, tiers, lockWindow</summary>
       <div class="tablewrap"><table>
         <thead><tr><th>Postback</th><th>Window</th><th>Delay after the window</th><th>What arrives</th></tr></thead>
@@ -770,7 +770,7 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
       <p><b>Web ads:</b> since iOS 16.1 a click-through ad in Safari itself (not in an app's built-in browser) can be attributed too, but only when a registered ad network serves it as an attributable web ad: a special App Store link with a one-time nonce and a signed response from the network's server. An ordinary web-to-app landing page doesn't qualify. The user has 30 days to install. Money taken on the web before the store never reaches SKAN. <b>Attribution windows:</b> 30 days from click to install, 24 hours for view-through, 60 days to first launch. With AdAttributionKit on iOS 18.4, the developer can set them: click 1–30 days, view 1–7 days, plus a cooldown of 0–720 hours.</p>
     </details>
 
-    <details class="card howcard">
+    <details class="card howcard" id="channel-types">
       <summary>Channels: SAN / SRN and networks without their own measurement</summary>
       <div class="tablewrap"><table>
         <thead><tr><th>Channel</th><th>SAN / SRN?</th><th>How it sees iOS users who didn't consent</th><th>SKAN role</th></tr></thead>
@@ -779,12 +779,12 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
       <details class="mnotes"><summary>Networks without their own measurement see users who said no only through SKAN.</summary><p>AppLovin, Unity, Moloco, ironSource, Mintegral, Liftoff and similar networks work through MMP tracking links. A link carries a click ID and, if there is one, the IDFA. For users who consented, the MMP matches click and install. For users who didn't, the MMP has no identifier to match, and fingerprinting is against Apple's rules, so the install usually lands as organic in the MMP. For them the only official trace is the SKAN postback. The difference between SRN and non-SRN is not "SKAN or no SKAN", it is what covers users who said no: an SRN has its own protocols and modeling, a non-SRN has only SKAN.</p></details>
     </details>
 
-    <details class="card howcard">
+    <details class="card howcard" id="double-consent">
       <summary>Double consent</summary>
       <p>For a deterministic match on a paid install, the IDFA has to be available in two apps: the one that showed the ad and the one being advertised. The user has to allow tracking in both. So deterministic data on paid installs covers fewer people than your app's own opt-in rate suggests. This is one more reason SKAN matters for networks that have no other signal.</p>
     </details>
 
-    <details class="card howcard">
+    <details class="card howcard" id="schema-changes">
       <summary>What a schema change really costs</summary>
       <ul class="plain">
         <li>Your MMP decodes postbacks with the <b>latest</b> schema, while postbacks from installs made under the old one keep arriving for up to about 41 days (35-day window plus up to 144 hours of delay). Postbacks 2 and 3 suffer most.</li>
@@ -794,7 +794,7 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
       </ul>
     </details>
 
-    <details class="card howcard">
+    <details class="card howcard" id="adattributionkit">
       <summary>SKAN and AdAttributionKit</summary>
       <ul class="plain">
         <li>The SKAdNetwork class is not deprecated (only its old methods are). On its page Apple writes: "Use AdAttributionKit for app ad campaigns on the App Store and alternative marketplaces."</li>
@@ -805,7 +805,7 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
       </ul>
     </details>
 
-    <details class="card howcard">
+    <details class="card howcard" id="ios-attribution-eras">
       <summary>Three eras of iOS attribution</summary>
       <div class="tablewrap"><table>
         <thead><tr><th>Era</th><th>What it was</th><th>SKAN</th><th>For buying</th></tr></thead>
@@ -817,7 +817,7 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
       <p>This tool describes only the third era. Anything about a timer or a single postback belongs to history, not to the logic here.</p>
     </details>
 
-    <details class="card howcard">
+    <details class="card howcard" id="design-decisions">
       <summary>Design decisions</summary>
       <ul class="plain">
         <li><b>The schema follows when the money happens.</b> A subscription with a trial has no revenue at 48 hours, so postback 1 codes the stage and the plan. A game has revenue on day one, so postback 1 codes revenue buckets. Revenue-bucket templates made for every vertical don't fit a trial.</li>
@@ -835,7 +835,7 @@ a.jl{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;te
       </ul>
     </details>
 
-    <details class="card howcard">
+    <details class="card howcard" id="sources">
       <summary>Sources</summary>
       <p class="small">Tags: <b>B</b> – checked source (vendor help or published report) · <b>A</b> – assumption. Platform facts checked 27–28 Sep 2026. <a href="#test">Run the built-in self-test</a>.</p>
       <ul class="sources">
@@ -1872,6 +1872,21 @@ addEventListener("hashchange", () => { showTests(); if (location.hash === "#test
 document.addEventListener("click", e => { if (e.target.closest && e.target.closest('a[href="#jargon"]')) $("jargon").open = true; });
 run();
 showTests();
+/* ---------- box links: #postbacks, #faq, … open a collapsed box ---------- */
+const BOXLINKS = "details.howcard[id]";
+function openBox(){
+  const d = location.hash.length > 1 && $(location.hash.slice(1));
+  if (!d || !d.matches(BOXLINKS)) return;
+  d.open = true;
+  const nav = document.querySelector(".site-nav");
+  window.scrollTo(0, d.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 8);
+}
+document.querySelectorAll(BOXLINKS).forEach(d => d.querySelector("summary").addEventListener("click", () => {
+  if (d.open && location.hash !== "#" + d.id) return;
+  try { history.replaceState(null, "", location.pathname + location.search + (d.open ? "" : "#" + d.id)); } catch(e){}
+}));
+addEventListener("hashchange", openBox);
+openBox();
 })();
 </script>
 <script>
