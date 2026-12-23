@@ -469,7 +469,7 @@
     <li>Buying iOS installs? The <a href="/tools/skan-schema-builder/">SKAN Schema Builder</a> builds the conversion schema for the same kind of app.</li>
     <li>Tags: <span class="tag tB">B</span> benchmark · <span class="tag tE">E</span> estimate · <span class="tag tA">A</span> assumption.</li>
   </ul>
-  <details class="mnotes" style="margin-top:6px"><summary>Terms used on this page</summary><p style="margin:4px 0 0"><strong>AEO</strong> – app event optimization: Meta bids for an in-app event, here the trial start · <strong>MAI</strong> – mobile app install optimization · <strong>VO</strong> – value optimization, bids for purchase value · <strong>SBP</strong> – Apple's Small Business Program, 15% commission instead of 30% · <strong>M13</strong> – the horizon: 12 months of payments plus the first annual renewal in month 13 · <strong>P25 / P75</strong> – the 25th / 75th percentile of the benchmark panel; the median (P50) is the default · <strong>CPT</strong> – cost per trial start · <strong>CPA</strong> – cost per subscriber.</p></details></div>
+  <details id="terms" class="mnotes" style="margin-top:6px"><summary>Terms used on this page</summary><p style="margin:4px 0 0"><strong>AEO</strong> – app event optimization: Meta bids for an in-app event, here the trial start · <strong>MAI</strong> – mobile app install optimization · <strong>VO</strong> – value optimization, bids for purchase value · <strong>SBP</strong> – Apple's Small Business Program, 15% commission instead of 30% · <strong>M13</strong> – the horizon: 12 months of payments plus the first annual renewal in month 13 · <strong>P25 / P75</strong> – the 25th / 75th percentile of the benchmark panel; the median (P50) is the default · <strong>CPT</strong> – cost per trial start · <strong>CPA</strong> – cost per subscriber.</p></details></div>
 
   <div class="tabs">
     <button id="tabbtn-calc" class="active">Calculator</button>
@@ -1922,6 +1922,31 @@ function showRef(k){
 Object.keys(TABMAP).forEach(n => el("tabbtn-" + n).addEventListener("click", () => showTab(n)));
 Object.keys(REFMAP).forEach(n => el("ref-" + n).addEventListener("click", () => showRef(n)));
 el("dslink").addEventListener("click", e => { e.preventDefault(); showTab("ref"); showRef("ds"); });
+// ---------- tab links: #ltv, #vat, … open a tab, #faq and #terms open their box; any other hash is a share link ----------
+const HASHTABS = { "funnel-diagnostics":["funnel"], retention:["ret"], ltv:["ref","ltv"], vat:["ref","vat"], "design-decisions":["ref","dd"], "data-sources":["ref","ds"] };
+const HASHBOXES = ["terms", "faq"].filter(id => el(id));
+let _shareHash = ""; // the share link the visitor came with – put back when they return to the Calculator tab
+function setHash(h){
+  const now = location.hash.slice(1);
+  if (!HASHTABS[now] && !HASHBOXES.includes(now)) _shareHash = location.hash;
+  try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : _shareHash)); } catch(e){}
+}
+function writeTabHash(){
+  const on = (map, pre) => Object.keys(map).find(n => el(pre + n).classList.contains("active"));
+  const tab = on(TABMAP, "tabbtn-"), ref = on(REFMAP, "ref-");
+  setHash(Object.keys(HASHTABS).find(k => HASHTABS[k][0] === tab && (tab !== "ref" || HASHTABS[k][1] === ref)));
+}
+function openTabHash(){
+  const h = location.hash.slice(1), t = HASHTABS[h], box = HASHBOXES.includes(h) ? el(h) : null;
+  if (!t && !box) return;
+  if (box) box.open = true;
+  else { showTab(t[0]); if (t[1]) showRef(t[1]); }
+  const nav = document.querySelector(".site-nav");
+  window.scrollTo(0, (box || el("tabbtn-calc").parentElement).getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 8);
+}
+document.querySelectorAll('[id^="tabbtn-"], [id^="ref-"], #dslink').forEach(b => b.addEventListener("click", writeTabHash));
+HASHBOXES.forEach(id => el(id).querySelector("summary").addEventListener("click", () => { if (el(id).open) writeTabHash(); else setHash(id); }));
+addEventListener("hashchange", openTabHash);
 document.querySelectorAll(".dsjump").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const nav = document.querySelector(".site-nav"); window.scrollTo({ top: el(a.getAttribute("href").slice(1)).getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 8 }); }));
 document.querySelectorAll("#funnelseg button, #funnelseg2 button").forEach(b => b.addEventListener("click", () => setFunnel(b.dataset.f)));
 layoutFunnelTab(el("funnel").value);
@@ -2348,6 +2373,7 @@ if (location.hash.length > 1){
 }
 // first paint: show the default case straight away (the Calculate button re-runs after edits)
 if (!_restored){ calc(); el("results").classList.remove("dim"); el("stalenote").style.display = "none"; }
+openTabHash();
 </script>
 </body>
 </html>

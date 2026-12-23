@@ -391,7 +391,7 @@
     <li>Tags: <span class="tag tB">B</span> benchmark · <span class="tag tE">E</span> estimate · <span class="tag tA">A</span> assumption.</li>
   </ul>
   </div>
-  <details class="mnotes" style="margin-top:6px"><summary>Terms used on this page</summary><p style="margin:4px 0 0"><strong>LTV M13</strong> – lifetime value over 13 months: the first payment, 12 months of renewals and the first annual renewal · <strong>RC</strong> – RevenueCat; <strong>SOSA</strong> – its State of Subscription Apps report · <strong>SBP</strong> – Apple's Small Business Program (15% commission under $1M/year; Google has the same 15% tier) · <strong>PSP</strong> – payment service provider on web checkout (Stripe, Paddle) · <strong>CPA</strong> – cost per new subscriber · <strong>ROAS</strong> – net LTV ÷ CPA · <strong>M1 / M6 / M12</strong> – share of a monthly cohort still paying at that renewal · <strong>a2a / w2w</strong> – app-store billing / web-checkout billing (the web cohort retains ×0.89 on benchmarks).</p></details>
+  <details id="terms" class="mnotes" style="margin-top:6px"><summary>Terms used on this page</summary><p style="margin:4px 0 0"><strong>LTV M13</strong> – lifetime value over 13 months: the first payment, 12 months of renewals and the first annual renewal · <strong>RC</strong> – RevenueCat; <strong>SOSA</strong> – its State of Subscription Apps report · <strong>SBP</strong> – Apple's Small Business Program (15% commission under $1M/year; Google has the same 15% tier) · <strong>PSP</strong> – payment service provider on web checkout (Stripe, Paddle) · <strong>CPA</strong> – cost per new subscriber · <strong>ROAS</strong> – net LTV ÷ CPA · <strong>M1 / M6 / M12</strong> – share of a monthly cohort still paying at that renewal · <strong>a2a / w2w</strong> – app-store billing / web-checkout billing (the web cohort retains ×0.89 on benchmarks).</p></details>
 
   <div class="tabs">
     <button id="tabbtn-calc" class="active">Calculator</button>
@@ -1329,6 +1329,31 @@ function showRef(k){
 Object.keys(TABMAP).forEach(n => el("tabbtn-" + n).addEventListener("click", () => showTab(n)));
 Object.keys(REFMAP).forEach(n => el("ref-" + n).addEventListener("click", () => showRef(n)));
 el("dslink").addEventListener("click", e => { e.preventDefault(); showTab("ref"); showRef("ds"); });
+// ---------- tab links: #ltv, #vat, … open a tab, #faq and #terms open their box; any other hash is a share link ----------
+const HASHTABS = { retention:["ret"], ltv:["ref","ltv"], vat:["ref","vat"], "design-decisions":["ref","dd"], "data-sources":["ref","ds"] };
+const HASHBOXES = ["terms", "faq"].filter(id => el(id));
+let _shareHash = ""; // the share link the visitor came with – put back when they return to the Calculator tab
+function setHash(h){
+  const now = location.hash.slice(1);
+  if (!HASHTABS[now] && !HASHBOXES.includes(now)) _shareHash = location.hash;
+  try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : _shareHash)); } catch(e){}
+}
+function writeTabHash(){
+  const on = (map, pre) => Object.keys(map).find(n => el(pre + n).classList.contains("active"));
+  const tab = on(TABMAP, "tabbtn-"), ref = on(REFMAP, "ref-");
+  setHash(Object.keys(HASHTABS).find(k => HASHTABS[k][0] === tab && (tab !== "ref" || HASHTABS[k][1] === ref)));
+}
+function openTabHash(){
+  const h = location.hash.slice(1), t = HASHTABS[h], box = HASHBOXES.includes(h) ? el(h) : null;
+  if (!t && !box) return;
+  if (box) box.open = true;
+  else { showTab(t[0]); if (t[1]) showRef(t[1]); }
+  const nav = document.querySelector(".site-nav");
+  window.scrollTo(0, (box || el("tabbtn-calc").parentElement).getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 8);
+}
+document.querySelectorAll('[id^="tabbtn-"], [id^="ref-"], #dslink').forEach(b => b.addEventListener("click", writeTabHash));
+HASHBOXES.forEach(id => el(id).querySelector("summary").addEventListener("click", () => { if (el(id).open) writeTabHash(); else setHash(id); }));
+addEventListener("hashchange", openTabHash);
 document.querySelectorAll(".dsjump").forEach(a => a.addEventListener("click", e => { e.preventDefault(); const nav = document.querySelector(".site-nav"); window.scrollTo({ top: el(a.getAttribute("href").slice(1)).getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 8 }); }));
 // ---------- share link ----------
 const STATE_SELECTS = ["funnel","vertical","geo","scenario","ai","fee","retmode"];
@@ -1689,6 +1714,7 @@ if (location.hash.length > 1){
 }
 // first paint: show the default case straight away (the Calculate button re-runs after edits)
 if (!_restored){ calc(); el("results").classList.remove("dim"); el("stalenote").style.display = "none"; }
+openTabHash();
 </script>
 </body>
 </html>
